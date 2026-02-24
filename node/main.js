@@ -14,21 +14,19 @@ async function benchmark(name, func) {
     const start = Date.now();
     await func();
     const end = Date.now();
-    console.log(`${name}: ${end - start} ms`);
+    console.log(`${name}, time: ${end - start} ms`);
 }
 
 (async () => {
     for (let n of ITERATIONS) {
-        console.log(`\n--- Node | Iterações: ${n} ---`);
-
-        await benchmark("Loop 1 - Soma", async () => {
+        await benchmark(`n: ${n}, loop: 1 (soma)`, async () => {
             let total = 0;
             for (let i = 0; i < n; i++) {
                 total += rand() + rand();
             }
         });
 
-        await benchmark("Loop 2 - Log arquivo", async () => {
+        await benchmark(`n: ${n}, loop: 2 (i/o)`, async () => {
             let stream = fs.createWriteStream("node_log.txt", { flags: "a" });
             for (let i = 0; i < n; i++) {
                 stream.write((rand() + rand()) + "\n");
@@ -36,7 +34,7 @@ async function benchmark(name, func) {
             stream.end();
         });
 
-        await benchmark("Loop 3 - Delay", async () => {
+        await benchmark(`n: ${n}, loop: 3 (delay)`, async () => {
             let total = 0;
             for (let i = 0; i < n; i++) {
                 total += rand() + rand();

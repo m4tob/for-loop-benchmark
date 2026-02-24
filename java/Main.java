@@ -14,22 +14,20 @@ public class Main {
         long start = System.currentTimeMillis();
         func.run();
         long end = System.currentTimeMillis();
-        System.out.println(name + ": " + (end - start) + " ms");
+        System.out.println(name + ", time: " + (end - start) + " ms");
     }
 
     public static void main(String[] args) {
 
         for (int n : ITERATIONS) {
-            System.out.println("\n--- Java | Iterações: " + n + " ---");
-
-            benchmark("Loop 1 - Soma", () -> {
+          benchmark("n: " + n + ", loop: 1(soma)", () -> {
                 int total = 0;
                 for (int i = 0; i < n; i++) {
                     total += random() + random();
                 }
             });
 
-            benchmark("Loop 2 - Log arquivo", () -> {
+          benchmark("n: " + n + ", loop: 2 (i/o)", () -> {
                 try (FileWriter fw = new FileWriter("java_log.txt", true)) {
                     for (int i = 0; i < n; i++) {
                         fw.write((random() + random()) + "\n");
@@ -39,7 +37,7 @@ public class Main {
                 }
             });
 
-            benchmark("Loop 3 - Delay", () -> {
+          benchmark("n: " + n + ", loop: 3 (delay)", () -> {
                 int total = 0;
                 for (int i = 0; i < n; i++) {
                     total += random() + random();
