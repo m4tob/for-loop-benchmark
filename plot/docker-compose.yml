@@ -1,0 +1,6 @@
+services:
+  plot:
+    build: ./
+    container_name: plot
+    volumes:
+      - ./data:/data
