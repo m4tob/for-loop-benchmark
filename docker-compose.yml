@@ -1,0 +1,12 @@
+services:
+  python:
+    build: ./python
+    container_name: benchmark_python
+
+  node:
+    build: ./node
+    container_name: benchmark_node
+
+  java:
+    build: ./java
+    container_name: benchmark_java
